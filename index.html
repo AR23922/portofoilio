@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arya Syah Ramadhan — Full Stack Web Developer</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Konfigurasi Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-300 antialiased selection:bg-emerald-500 selection:text-zinc-950">
+
+    <!-- ==================== 1. STICKY GLASSMORPHISM NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-zinc-950/80 border-b border-zinc-200 dark:border-zinc-800/80 transition-colors">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand / Monogram -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <span class="font-mono text-sm font-semibold px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 group-hover:border-emerald-500/50 transition-colors">
+                        ~/arya-sr
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600 dark:text-zinc-400">
+                    <a href="#about" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Tentang</a>
+                    <a href="#projects" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Proyek</a>
+                    <a href="#experience" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Pengalaman</a>
+                    <a href="#skills" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Tech Stack</a>
+                    <a href="#contact" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Theme Toggle & Mobile Menu -->
+                <div class="flex items-center gap-2">
+                    <button id="theme-toggle" aria-label="Ganti Tema" class="p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:border-emerald-500/50 transition-colors">
+                        <i id="theme-icon" class="fa-solid fa-sun text-sm text-amber-400"></i>
+                    </button>
+
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800">
+                        <i class="fa-solid fa-bars text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 pt-3 pb-5 space-y-1.5">
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Tentang</a>
+            <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Proyek</a>
+            <a href="#experience" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Pengalaman</a>
+            <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Tech Stack</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Kontak</a>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- ==================== 2. HERO SECTION ==================== -->
+        <section class="pt-14 pb-20 sm:pt-20 sm:pb-24 border-b border-zinc-200 dark:border-zinc-800/80">
+            <div class="flex flex-col-reverse md:flex-row items-start md:items-center justify-between gap-10">
+                <div class="max-w-2xl">
+                    <!-- Status Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-mono text-xs mb-6">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        Open to Work &bull; Bekasi, Indonesia
+                    </div>
+
+                    <!-- Heading -->
+                    <h1 class="font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-zinc-950 dark:text-white leading-[1.12] mb-4">
+                        Arya Syah Ramadhan
+                    </h1>
+                    <p class="font-mono text-base sm:text-lg text-emerald-600 dark:text-emerald-400 font-medium mb-6">
+                        Full Stack Web Developer &bull; Informatics Engineering Graduate
+                    </p>
+
+                    <!-- Ringkasan Singkat -->
+                    <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8">
+                        Lulusan S1 Teknik Informatika Universitas Pelita Bangsa (IPK 3.62/4.00) yang berfokus pada pengembangan aplikasi web menggunakan <span class="text-zinc-900 dark:text-zinc-200 font-medium">PHP, JavaScript, dan MySQL</span>—mulai dari perancangan arsitektur database hingga implementasi sistem terintegrasi GIS.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition-all">
+                            <span>Lihat Proyek</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+
+                        <button onclick="copyText('aryasyahramadhan28@gmail.com', 'Email berhasil disalin ke clipboard!')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 font-medium text-sm border border-zinc-200 dark:border-zinc-800 transition-all">
+                            <i class="fa-regular fa-copy text-emerald-600 dark:text-emerald-400"></i>
+                            <span>Salin Email</span>
+                        </button>
+
+                        <a href="https://wa.me/6282112580958" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 font-medium text-sm border border-zinc-200 dark:border-zinc-800 transition-all">
+                            <i class="fa-brands fa-whatsapp text-emerald-600 dark:text-emerald-400"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Foto Profil -->
+                <div class="shrink-0">
+                    <div class="relative w-36 h-36 sm:w-44 sm:h-44 lg:w-52 lg:h-52 rounded-2xl bg-zinc-200 dark:bg-zinc-900 border-2 border-zinc-200 dark:border-zinc-800 shadow-xl overflow-hidden flex items-center justify-center">
+                        <img
+                            src="assets/img/profile.png"
+                            alt="Foto Profil Arya Syah Ramadhan"
+                            class="w-full h-full object-cover object-top"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <div class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 font-mono text-3xl font-bold text-emerald-600 dark:text-emerald-400">
+                            AS
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. ABOUT & EDUCATION (BENTO GRID) ==================== -->
+        <section id="about" class="py-16 sm:py-20 border-b border-zinc-200 dark:border-zinc-800/80">
+            <div class="mb-10">
+                <p class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">01 / Profil & Pendidikan</p>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">Tentang Saya</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Bio Card -->
+                <div class="lg:col-span-7 p-6 sm:p-7 rounded-2xl bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between">
+                    <div class="space-y-4 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                        <p>
+                            Saya Arya Syah Ramadhan, lulusan S1 Teknik Informatika tahun 2026 dengan IPK <strong class="text-zinc-900 dark:text-white font-semibold">3.62/4.00</strong>. Terbiasa menggunakan <strong class="text-zinc-900 dark:text-white font-semibold">HTML, CSS, JavaScript, PHP, dan MySQL</strong> dalam membangun sistem informasi berbasis website yang terstruktur.
+                        </p>
+                        <p>
+                            Terbiasa berkolaborasi dalam tim melalui pengalaman mengerjakan proyek penelitian bersama dosen (PKM), serta memiliki ketelitian dan manajemen waktu yang teruji melalui pengalaman kerja paruh waktu dan magang industri selama menempuh pendidikan.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap gap-4 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-language text-emerald-500"></i> Indonesia (Native)</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-globe text-cyan-500"></i> Inggris (Basic)</span>
+                    </div>
+                </div>
+
+                <!-- Education Card -->
+                <div class="lg:col-span-5 p-6 sm:p-7 rounded-2xl bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                                2021 — 2026
+                            </span>
+                            <span class="font-mono text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                                IPK 3.62 / 4.00
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-950 dark:text-white">Universitas Pelita Bangsa</h3>
+                        <p class="text-sm font-medium text-emerald-600 dark:text-emerald-400 mt-0.5">S1 Teknik Informatika</p>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-zinc-200 dark:border-zinc-800">
+                        <p class="font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">Judul Tugas Akhir / Skripsi</p>
+                        <p class="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed italic">
+                            "Rancang Bangun Sistem Penerimaan Peserta Didik Baru Menggunakan Teknologi GIS Di SDN Sukamanah 01 Dengan Metode Prototype"
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. FEATURED PROJECTS + SLOT GAMBAR PPDB ==================== -->
+        <section id="projects" class="py-16 sm:py-20 border-b border-zinc-200 dark:border-zinc-800/80">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">02 / Karya & Sistem</p>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">Proyek Unggulan</h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- PROYEK 1: PPDB BERBASIS GIS -->
+                <article class="group rounded-2xl bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 hover:border-emerald-500/50 overflow-hidden flex flex-col transition-all duration-300">
+                    <div class="relative aspect-video bg-zinc-100 dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800 overflow-hidden">
+                        <img 
+                            src="assets/img/ppdb1.jpg" 
+                            alt="Tampilan Website PPDB Berbasis GIS SDN Sukamanah 01" 
+                            class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <div class="hidden w-full h-full flex-col justify-between p-4 bg-gradient-to-br from-zinc-900 via-zinc-900 to-emerald-950/60 text-left">
+                            <div class="flex items-center justify-between border-b border-zinc-800 pb-2.5">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                                </div>
+                                <span class="font-mono text-[10px] text-zinc-400 bg-zinc-800/80 px-2.5 py-0.5 rounded">
+                                    assets/img/ppdb1.jpg
+                                </span>
+                            </div>
+                            <div class="my-auto flex flex-col items-center justify-center text-center py-2">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-2">
+                                    <i class="fa-solid fa-map-location-dot"></i>
+                                </div>
+                                <p class="text-xs font-semibold text-zinc-200">Preview Screenshot Website PPDB GIS</p>
+                                <p class="font-mono text-[11px] text-zinc-400 mt-0.5">Simpan gambar di folder <span class="text-emerald-400">assets/img/ppdb1.jpg</span></p>
+                            </div>
+                        </div>
+
+                        <span class="absolute top-3 left-3 font-mono text-[11px] font-medium px-2.5 py-1 rounded-lg bg-zinc-950/80 text-emerald-400 backdrop-blur-sm border border-zinc-800">
+                            Tugas Akhir / Skripsi
+                        </span>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-1">SDN Sukamanah 01</div>
+                            <h3 class="text-lg font-bold text-zinc-950 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors mb-2.5">
+                                Sistem Penerimaan Peserta Didik Baru (PPDB) Berbasis GIS
+                            </h3>
+                            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
+                                Merancang dan membangun sistem PPDB berbasis web yang terintegrasi teknologi Geographic Information System (GIS) menggunakan metode Prototype untuk mempermudah seleksi zonasi dan pengelolaan data pendaftar.
+                            </p>
+                        </div>
+
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">PHP</span>
+                                <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">MySQL</span>
+                                <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">JavaScript</span>
+                                <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">HTML/CSS</span>
+                                <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">GIS</span>
+                            </div>
+
+                            <button onclick="openProjectModal(0)" class="w-full py-2.5 px-4 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-emerald-600 dark:hover:bg-emerald-600 text-zinc-900 dark:text-zinc-100 hover:text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
+                                <i class="fa-regular fa-images"></i>
+                                <span>Lihat Galeri &amp; Detail</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== 5. WORK EXPERIENCE (VERTICAL TIMELINE) ==================== -->
+        <section id="experience" class="py-16 sm:py-20 border-b border-zinc-200 dark:border-zinc-800/80">
+            <div class="mb-10">
+                <p class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">03 / Riwayat Kerja &amp; Magang</p>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">Pengalaman</h2>
+            </div>
+
+            <div class="relative border-l border-zinc-300 dark:border-zinc-800 ml-3 sm:ml-4 space-y-8">
+                
+                <!-- Pengalaman 1 -->
+                <div class="relative pl-7 sm:pl-9">
+                    <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-zinc-50 dark:ring-zinc-950"></span>
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+                            <h3 class="text-base sm:text-lg font-bold text-zinc-950 dark:text-white">Full Stack Developer <span class="text-zinc-500 dark:text-zinc-400 font-normal">(Proyek Dosen - PKM)</span></h3>
+                            <span class="font-mono text-xs text-emerald-600 dark:text-emerald-400 font-medium">April 2024 — Oktober 2024</span>
+                        </div>
+                        <p class="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-3">Universitas Pelita Bangsa</p>
+                        <ul class="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400 list-disc list-inside">
+                            <li>Merancang sistem penerimaan peserta didik baru berbasis website secara menyeluruh.</li>
+                            <li>Berkolaborasi dengan dosen dalam penyusunan artikel/jurnal ilmiah.</li>
+                            <li>Berpartisipasi dalam pemilihan teknologi, perancangan arsitektur, serta diskusi alur kerja dan spesifikasi sistem.</li>
+                            <li>Merancang dan mengelola struktur database relasional untuk mendukung operasional sistem.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pengalaman 2 -->
+                <div class="relative pl-7 sm:pl-9">
+                    <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600 ring-4 ring-zinc-50 dark:ring-zinc-950"></span>
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+                            <h3 class="text-base sm:text-lg font-bold text-zinc-950 dark:text-white">Gym Administration Staff <span class="text-zinc-500 dark:text-zinc-400 font-normal">(Part-Time)</span></h3>
+                            <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">Februari 2021 — Juni 2025</span>
+                        </div>
+                        <p class="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-3">Beryl GYM</p>
+                        <ul class="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400 list-disc list-inside">
+                            <li>Memproses transaksi pembayaran membership, kunjungan harian, dan penjualan produk gym secara akurat.</li>
+                            <li>Menyusun laporan keuangan harian setelah operasional gym tutup.</li>
+                            <li>Mengelola kas untuk mendukung kelancaran kebutuhan operasional harian gym.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pengalaman 3 -->
+                <div class="relative pl-7 sm:pl-9">
+                    <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600 ring-4 ring-zinc-50 dark:ring-zinc-950"></span>
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+                            <h3 class="text-base sm:text-lg font-bold text-zinc-950 dark:text-white">Montir <span class="text-zinc-500 dark:text-zinc-400 font-normal">(Intern)</span></h3>
+                            <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">Juli 2019 — September 2019</span>
+                        </div>
+                        <p class="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-3">JD Toyota</p>
+                        <ul class="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400 list-disc list-inside">
+                            <li>Mengerjakan servis berkala meliputi penggantian oli, pembersihan rem, pengecekan aki, suspensi, dan filter udara.</li>
+                            <li>Melakukan perawatan kaki-kaki kendaraan termasuk proses balancing.</li>
+                            <li>Mengikuti briefing harian tim untuk koordinasi pembagian tugas bengkel.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pengalaman 4 -->
+                <div class="relative pl-7 sm:pl-9">
+                    <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600 ring-4 ring-zinc-50 dark:ring-zinc-950"></span>
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+                            <h3 class="text-base sm:text-lg font-bold text-zinc-950 dark:text-white">Warehouse <span class="text-zinc-500 dark:text-zinc-400 font-normal">(Intern)</span></h3>
+                            <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">Januari 2019 — Juni 2019</span>
+                        </div>
+                        <p class="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-3">PT Leoco Indonesia</p>
+                        <ul class="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400 list-disc list-inside">
+                            <li>Mencatat arus masuk dan keluarnya produk secara tertib.</li>
+                            <li>Melakukan pelabelan pada produk serta penataan inventaris ke dalam rak penyimpanan sesuai prosedur.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== 6. TECH STACK & TOOLS ==================== -->
+        <section id="skills" class="py-16 sm:py-20 border-b border-zinc-200 dark:border-zinc-800/80">
+            <div class="mb-10">
+                <p class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">04 / Kemampuan</p>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">Tech Stack &amp; Tools</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Web Development -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800">
+                    <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-code text-emerald-500"></i> Web Development
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/60 dark:border-zinc-700/60">
+                            <i class="fa-brands fa-html5 text-orange-500"></i> HTML5
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/60 dark:border-zinc-700/60">
+                            <i class="fa-brands fa-css3-alt text-blue-500"></i> CSS3
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/60 dark:border-zinc-700/60">
+                            <i class="fa-brands fa-js text-yellow-400"></i> JavaScript
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/60 dark:border-zinc-700/60">
+                            <i class="fa-brands fa-php text-indigo-400"></i> PHP
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/60 dark:border-zinc-700/60">
+                            <i class="fa-solid fa-database text-cyan-500"></i> MySQL
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Design & Prototyping -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800">
+                    <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-pen-ruler text-cyan-500"></i> Design &amp; Prototyping
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/60 dark:border-zinc-700/60">
+                            <i class="fa-brands fa-figma text-purple-400"></i> Figma
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/60 dark:border-zinc-700/60">
+                            <i class="fa-solid fa-palette text-teal-400"></i> Canva
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Productivity & AI Tools -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800">
+                    <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-microchip text-emerald-500"></i> Productivity &amp; AI
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/60 dark:border-zinc-700/60">
+                            <i class="fa-solid fa-file-excel text-emerald-500"></i> Excel
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/60 dark:border-zinc-700/60">
+                            <i class="fa-solid fa-file-word text-blue-500"></i> Word
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/60 dark:border-zinc-700/60">
+                            <i class="fa-solid fa-file-powerpoint text-orange-500"></i> PowerPoint
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/60 dark:border-zinc-700/60">
+                            <i class="fa-solid fa-robot text-teal-400"></i> ChatGPT
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/60 dark:border-zinc-700/60">
+                            <i class="fa-solid fa-wand-magic-sparkles text-indigo-400"></i> Gemini AI
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. CONTACT SECTION ==================== -->
+        <section id="contact" class="py-16 sm:py-20">
+            <div class="mb-10">
+                <p class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">05 / Koneksi</p>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">Mari Terhubung</h2>
+                <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mt-2 max-w-2xl">
+                    Terbuka untuk diskusi seputar peluang kerja Full Stack / Web Developer, kolaborasi proyek website, maupun kebutuhan sistem informasi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <!-- Email Interactive Card -->
+                <div class="p-5 rounded-2xl bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 hover:border-emerald-500/50 transition-colors flex flex-col justify-between gap-4">
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <button onclick="copyText('aryasyahramadhan28@gmail.com', 'Alamat email berhasil disalin!')" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-emerald-600 hover:text-white text-zinc-600 dark:text-zinc-300 transition-colors">
+                            Salin
+                        </button>
+                    </div>
+                    <div>
+                        <p class="font-mono text-xs text-zinc-500 dark:text-zinc-400">Email</p>
+                        <a href="mailto:aryasyahramadhan28@gmail.com" class="text-sm font-semibold text-zinc-900 dark:text-white hover:text-emerald-500 break-all">
+                            aryasyahramadhan28@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+                <!-- WhatsApp Direct Card -->
+                <a href="https://wa.me/6282112580958" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 hover:border-emerald-500/50 transition-colors flex flex-col justify-between gap-4 group">
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-zinc-400 group-hover:text-emerald-400 transition-colors"></i>
+                    </div>
+                    <div>
+                        <p class="font-mono text-xs text-zinc-500 dark:text-zinc-400">WhatsApp / Telepon</p>
+                        <p class="text-sm font-semibold text-zinc-900 dark:text-white group-hover:text-emerald-500 transition-colors">
+                            +62 821-1258-0958
+                        </p>
+                    </div>
+                </a>
+
+                <!-- LinkedIn Card -->
+                <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 hover:border-cyan-500/50 transition-colors flex flex-col justify-between gap-4 group">
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                            <i class="fa-brands fa-linkedin-in text-lg"></i>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-zinc-400 group-hover:text-cyan-400 transition-colors"></i>
+                    </div>
+                    <div>
+                        <p class="font-mono text-xs text-zinc-500 dark:text-zinc-400">LinkedIn</p>
+                        <p class="text-sm font-semibold text-zinc-900 dark:text-white group-hover:text-cyan-400 transition-colors">
+                            Arya Syah Ramadhan
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-zinc-200 dark:border-zinc-800/80 py-8">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+            <p>&copy; 2026 Arya Syah Ramadhan. Built with HTML, Tailwind CSS &amp; JS.</p>
+            <p>Bekasi, West Java, Indonesia</p>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL GALERI & DETAIL PROYEK ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-zinc-950/80 backdrop-blur-sm">
+        <div class="bg-white dark:bg-zinc-900 w-full max-w-3xl rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            
+            <!-- Modal Header -->
+            <div class="flex items-start justify-between p-5 sm:p-6 border-b border-zinc-200 dark:border-zinc-800">
+                <div>
+                    <span id="modal-badge" class="font-mono text-xs px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"></span>
+                    <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-zinc-950 dark:text-white mt-2"></h3>
+                    <p id="modal-subtitle" class="font-mono text-xs text-zinc-500 dark:text-zinc-400 mt-1"></p>
+                </div>
+                <button onclick="closeProjectModal()" aria-label="Tutup Modal" class="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-500 hover:text-zinc-950 dark:hover:text-white transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-6">
+                
+                <!-- Multi-Screenshot Gallery Viewer -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-mono text-xs uppercase tracking-wider text-zinc-400">Galeri Screenshot Aplikasi</span>
+                        <span id="modal-slide-caption" class="font-mono text-xs text-emerald-600 dark:text-emerald-400"></span>
+                    </div>
+
+                    <div class="relative aspect-video rounded-xl bg-zinc-950 border border-zinc-200 dark:border-zinc-800 overflow-hidden flex items-center justify-center">
+                        <img id="modal-active-img" src="" alt="Screenshot Proyek" class="w-full h-full object-contain">
+                        <div id="modal-img-fallback" class="hidden flex-col items-center justify-center text-center p-6">
+                            <i class="fa-regular fa-image text-3xl text-emerald-500 mb-2"></i>
+                            <p id="modal-fallback-title" class="text-sm font-semibold text-zinc-200"></p>
+                            <p class="font-mono text-xs text-zinc-400 mt-1">
+                                Letakkan screenshot Anda di: <span id="modal-fallback-path" class="text-emerald-400"></span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="modal-thumbnails" class="grid grid-cols-3 gap-2.5 mt-3"></div>
+                </div>
+
+                <!-- Masalah & Solusi -->
+                <div>
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2">Latar Belakang &amp; Solusi</h4>
+                    <p id="modal-desc" class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed"></p>
+                </div>
+
+                <!-- Fitur Utama -->
+                <div>
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2">Fitur &amp; Kontribusi Utama</h4>
+                    <ul id="modal-features" class="space-y-2 text-sm text-zinc-600 dark:text-zinc-300"></ul>
+                </div>
+
+                <!-- Tech Stack -->
+                <div>
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2">Teknologi</h4>
+                    <div id="modal-tech" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 bg-zinc-50 dark:bg-zinc-950/60 border-t border-zinc-200 dark:border-zinc-800 flex justify-end">
+                <button onclick="closeProjectModal()" class="px-5 py-2 rounded-xl bg-zinc-900 dark:bg-zinc-800 hover:bg-emerald-600 dark:hover:bg-emerald-600 text-white text-sm font-semibold transition-colors">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-xl border border-zinc-800 dark:border-zinc-300 font-mono text-xs">
+            <i class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600"></i>
+            <span id="toast-msg">Berhasil disalin</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // 1. Data Proyek & Multi-Screenshot Galeri
+        const projects = [
+            {
+                badge: "Tugas Akhir / Skripsi",
+                title: "Sistem Penerimaan Peserta Didik Baru (PPDB) Berbasis GIS",
+                subtitle: "SDN Sukamanah 01 • Full Stack Web Developer",
+                desc: "Sistem informasi penerimaan siswa baru berbasis website yang mengintegrasikan Geographic Information System (GIS) untuk memetakan lokasi tempat tinggal calon peserta didik terhadap titik koordinat SDN Sukamanah 01. Dikembangkan menggunakan metode Prototype agar alur sistem sesuai dengan kebutuhan panitia sekolah dan orang tua.",
+                screenshots: [
+                    { src: "assets/img/ppdb1.jpg", label: "1. Halaman Utama" },
+                    { src: "assets/img/ppdb2.jpg", label: "2. Halaman Pendaftaran" },
+                    { src: "assets/img/ppdb3.jpg", label: "3. Halaman Fitur GIS" }
+                ],
+                features: [
+                    "Pemetaan koordinat geografis (GIS) calon peserta didik dan kalkulasi jarak zonasi otomatis ke sekolah.",
+                    "Formulir pendaftaran daring serta unggah berkas persyaratan bagi calon siswa baru.",
+                    "Dashboard admin untuk verifikasi berkas, pengelolaan data pendaftar, dan ekspor laporan seleksi.",
+                    "Perancangan database relasional MySQL untuk efisiensi penyimpanan data pendaftar dan titik koordinat."
+                ],
+                tech: ["PHP", "MySQL", "JavaScript", "HTML5", "CSS3", "GIS", "Metode Prototype"]
+            },
+        ];
+
+        // 2. Dark / Light Mode Toggle (Default: Dark Mode)
+        const htmlEl = document.documentElement;
+        const themeBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+
+        if (localStorage.getItem('arya-theme') === 'light') {
+            htmlEl.classList.remove('dark');
+            themeIcon.className = 'fa-solid fa-moon text-sm text-zinc-700';
+        }
+
+        themeBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            localStorage.setItem('arya-theme', isDark ? 'dark' : 'light');
+            themeIcon.className = isDark 
+                ? 'fa-solid fa-sun text-sm text-amber-400' 
+                : 'fa-solid fa-moon text-sm text-zinc-700';
+        });
+
+        // 3. Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 4. Modal Galeri Proyek
+        const modal = document.getElementById('project-modal');
+        let currentProject = null;
+
+        function setModalScreenshot(index) {
+            if (!currentProject) return;
+            const shot = currentProject.screenshots[index];
+            const activeImg = document.getElementById('modal-active-img');
+            const fallback = document.getElementById('modal-img-fallback');
+
+            document.getElementById('modal-slide-caption').textContent = shot.label;
+            document.getElementById('modal-fallback-title').textContent = shot.label;
+            document.getElementById('modal-fallback-path').textContent = shot.src;
+
+            activeImg.style.display = 'block';
+            fallback.classList.add('hidden');
+            fallback.classList.remove('flex');
+            activeImg.src = shot.src;
+
+            activeImg.onerror = () => {
+                activeImg.style.display = 'none';
+                fallback.classList.remove('hidden');
+                fallback.classList.add('flex');
+            };
+
+            document.querySelectorAll('.thumb-btn').forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-500/10', 'text-emerald-600', 'dark:text-emerald-400');
+                    btn.classList.remove('border-zinc-200', 'dark:border-zinc-800', 'text-zinc-600', 'dark:text-zinc-400');
+                } else {
+                    btn.classList.remove('border-emerald-500', 'bg-emerald-500/10', 'text-emerald-600', 'dark:text-emerald-400');
+                    btn.classList.add('border-zinc-200', 'dark:border-zinc-800', 'text-zinc-600', 'dark:text-zinc-400');
+                }
+            });
+        }
+
+        function openProjectModal(projectIndex) {
+            currentProject = projects[projectIndex];
+            if (!currentProject) return;
+
+            document.getElementById('modal-badge').textContent = currentProject.badge;
+            document.getElementById('modal-title').textContent = currentProject.title;
+            document.getElementById('modal-subtitle').textContent = currentProject.subtitle;
+            document.getElementById('modal-desc').textContent = currentProject.desc;
+
+            const thumbContainer = document.getElementById('modal-thumbnails');
+            thumbContainer.innerHTML = currentProject.screenshots.map((s, idx) => `
+                <button type="button" onclick="setModalScreenshot(${idx})" class="thumb-btn px-3 py-2 rounded-xl border text-left font-mono text-xs truncate transition-colors">
+                    ${s.label}
+                </button>
+            `).join('');
+
+            document.getElementById('modal-features').innerHTML = currentProject.features.map(f => `
+                <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs shrink-0"></i>
+                    <span>${f}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modal-tech').innerHTML = currentProject.tech.map(t => `
+                <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">${t}</span>
+            `).join('');
+
+            setModalScreenshot(0);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeProjectModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeProjectModal();
+        });
+
+        // 5. Copy to Clipboard & Toast
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+
+        function copyText(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('Gagal menyalin teks');
+            }
+            document.body.removeChild(textarea);
+        }
+    </script>
+</body>
+</html>
